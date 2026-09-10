@@ -5,3 +5,6 @@ pandas
 matplotlib
 sympy
 nbstripout
+
+# Optional: the pytorch/ notebooks
+torch

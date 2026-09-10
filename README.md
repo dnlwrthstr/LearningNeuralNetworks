@@ -12,7 +12,7 @@ This is the fourth repository of a series. The other three supply the foundation
 
 ### [Prerequisites](./prerequisites/)
 
-The mathematical building blocks of deep learning, in the order they are needed. Every notebook links back to the specific notebooks in the three foundation repositories it relies on.
+The mathematical building blocks of deep learning, in the order they are needed, built entirely in numpy. Every notebook links back to the specific notebooks in the three foundation repositories it relies on.
 
 | # | Notebook | What it covers | Where it shows up |
 |---|---|---|---|
@@ -29,7 +29,17 @@ The mathematical building blocks of deep learning, in the order they are needed.
 
 **Status:** complete. Every notebook has full theory, worked examples, numpy code checked against finite differences where gradients are involved, visualizations, and three tiers of exercises with solutions. All notebooks execute end to end.
 
-Planned follow-up directories: `cnn/` (a convolutional network on handwritten digits) and `transformer/` (a minimal language model).
+### [PyTorch](./pytorch/)
+
+The prerequisites rebuilt in a framework, one notebook per project, each mapping every framework call back to the notebook that built it by hand.
+
+| # | Notebook | What it covers | Mirrors |
+|---|---|---|---|
+| 01 | [A Tiny Neural Network in PyTorch](./pytorch/01_tiny_neural_network_in_pytorch.ipynb) | tensors, autograd, `nn.Linear` / `nn.Sequential`, `CrossEntropyLoss`, optimizers, `DataLoader`, state dicts; autograd checked against the hand-derived backward pass | prerequisites 08 |
+
+These notebooks need PyTorch: `pip install torch` (listed as optional in `requirements.txt`).
+
+Planned follow-ups: a convolutional network on handwritten digits and a minimal language model.
 
 ### Root Files
 
