@@ -27,7 +27,7 @@ The mathematical building blocks of deep learning, in the order they are needed.
 | 09 | [Convolution](./prerequisites/09_convolution.ipynb) | 1-D/2-D convolution, filters, weight sharing, the convolution theorem (FFT) | CNNs |
 | 10 | [Attention](./prerequisites/10_attention.ipynb) | queries/keys/values, scaled dot-product attention, positional encodings, masks | transformers |
 
-**Status:** scaffolded. Each notebook has its introduction, section outlines, a runnable imports cell and a runnable first demo. Theory, worked examples, visualizations, and solutions are filled in one notebook at a time.
+**Status:** complete. Every notebook has full theory, worked examples, numpy code checked against finite differences where gradients are involved, visualizations, and three tiers of exercises with solutions. All notebooks execute end to end.
 
 Planned follow-up directories: `cnn/` (a convolutional network on handwritten digits) and `transformer/` (a minimal language model).
 

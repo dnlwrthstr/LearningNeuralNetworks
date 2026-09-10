@@ -27,7 +27,8 @@ Series conventions:
 - The title cell ends with "This is notebook N of 10 in the **Deep Learning Prerequisites** series."
 - The Introduction has a **Prerequisites** list linking to the specific notebooks in the sibling repositories (relative links like `../../LearningCalculus/coursera/03_gradient_descent/`).
 - The Conclusion ends with a **Next** paragraph hinting at the following notebook's topic.
-- Scaffolded notebooks carry *Outline* bullets in Theory / Worked Examples / Visualizations; when filling a notebook in, replace the outline with the full content — do not leave outline markers behind.
+- The ten prerequisites notebooks are complete (no outline markers remain). New notebooks in future directories (`cnn/`, `transformer/`) should follow the same conventions and build on the prerequisites by explicit reference ("notebook 08's training loop", etc.).
+- Notebooks are generated from Python builder scripts that emit the JSON (kept outside the repo); when editing, either edit the `.ipynb` directly or regenerate — do not leave the two out of sync.
 - Currency dollar signs: never write a literal `$` in prose (PyCharm pairs it with the next math `$`); write amounts as code spans.
 
 ## Environment
