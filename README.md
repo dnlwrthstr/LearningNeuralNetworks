@@ -1,0 +1,60 @@
+# Learning Neural Networks
+
+A collection of Jupyter notebooks dedicated to understanding the mathematics behind neural networks — from the dot product inside a single neuron up to convolution and attention. Each notebook follows the same layered style as the sibling repositories: intuition, formal theory, worked examples, Python code, visualizations, exercises.
+
+This is the fourth repository of a series. The other three supply the foundations it builds on:
+
+- [LearningLinearAlgebra](../LearningLinearAlgebra/) — vectors, matrices, transformations, eigenvalues, SVD.
+- [LearningCalculus](../LearningCalculus/) — derivatives, the chain rule, gradients, gradient descent, Newton's method.
+- [LearningProbability](../LearningProbability/) — distributions, expected value, joint distributions, maximum likelihood.
+
+## Project Structure
+
+### [Prerequisites](./prerequisites/)
+
+The mathematical building blocks of deep learning, in the order they are needed. Every notebook links back to the specific notebooks in the three foundation repositories it relies on.
+
+| # | Notebook | What it covers | Where it shows up |
+|---|---|---|---|
+| 01 | [Vectors and Dot Products](./prerequisites/01_vectors_and_dot_products.ipynb) | dot product, norm, angle, cosine similarity | a neuron; attention scores; embeddings |
+| 02 | [Matrix Multiplication as Transformation](./prerequisites/02_matrix_multiplication_as_transformation.ipynb) | shapes, row/column/geometric views, batching | every dense layer |
+| 03 | [Nonlinearities and Activation Functions](./prerequisites/03_activation_functions.ipynb) | sigmoid, tanh, ReLU, GELU; why stacking linear layers is pointless | between every two layers |
+| 04 | [The Chain Rule and Computation Graphs](./prerequisites/04_chain_rule_and_computation_graphs.ipynb) | multivariable chain rule, Jacobians, finite-difference checks | backpropagation |
+| 05 | [Gradient Descent](./prerequisites/05_gradient_descent.ipynb) | learning rate, SGD, momentum, Adam | every training loop |
+| 06 | [Backpropagation from Scratch](./prerequisites/06_backpropagation_from_scratch.ipynb) | a scalar autograd engine in ~80 lines | `loss.backward()` |
+| 07 | [Softmax and Cross-Entropy](./prerequisites/07_softmax_and_cross_entropy.ipynb) | categorical distribution, negative log-likelihood, the gradient p − y | the output layer of every classifier |
+| 08 | [A Tiny Neural Network in NumPy](./prerequisites/08_tiny_neural_network_in_numpy.ipynb) | forward, loss, backward, update — end to end | capstone of the prerequisites |
+| 09 | [Convolution](./prerequisites/09_convolution.ipynb) | 1-D/2-D convolution, filters, weight sharing, the convolution theorem (FFT) | CNNs |
+| 10 | [Attention](./prerequisites/10_attention.ipynb) | queries/keys/values, scaled dot-product attention, positional encodings, masks | transformers |
+
+**Status:** scaffolded. Each notebook has its introduction, section outlines, a runnable imports cell and a runnable first demo. Theory, worked examples, visualizations, and solutions are filled in one notebook at a time.
+
+Planned follow-up directories: `cnn/` (a convolutional network on handwritten digits) and `transformer/` (a minimal language model).
+
+### Root Files
+
+- `GUIDELINES.md`: The specification every notebook follows (structure, teaching style, code and visualization standards).
+
+## Getting Started
+
+You need a Python 3 environment. Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Notebook outputs are stripped automatically on commit. After cloning, register the git filter once:
+
+```bash
+nbstripout --install --attributes .gitattributes
+```
+
+Start the Jupyter Notebook server:
+
+```bash
+jupyter notebook
+```
+
+## License
+
+This project is for educational purposes.

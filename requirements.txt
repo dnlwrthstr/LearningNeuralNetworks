@@ -1,0 +1,7 @@
+# Core libraries for running the notebooks
+jupyter
+numpy
+pandas
+matplotlib
+sympy
+nbstripout

@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this project is
+
+A personal learning project on the mathematics of neural networks — the fourth in a series of repositories alongside `../LearningLinearAlgebra`, `../LearningCalculus`, and `../LearningProbability`. The deliverables are educational Jupyter notebooks. There is no application code, build system, or test suite.
+
+## Structure
+
+- `prerequisites/` — the "Deep Learning Prerequisites" series, ten numbered notebooks from dot products to attention. See the table in `README.md` for the curriculum.
+- `GUIDELINES.md` — the authoritative spec for how every notebook must be written. Read it before creating or editing a notebook.
+
+## Creating and filling in notebooks
+
+Follow GUIDELINES.md. The essentials:
+
+- Standard section order: Introduction → Theory (markdown + LaTeX) → Worked Examples → Python Examples → Visualizations → Exercises (basic/intermediate/advanced) → Solutions → Conclusion.
+- Explain each topic in layers: intuition first, then formal definition, worked examples, visuals, code, exercises.
+- Default libraries: numpy, matplotlib; pandas and sympy when useful. No deep-learning frameworks — the point is to build everything from numpy so nothing is hidden.
+- Code cells should run independently where practical; readable variable names, no dense one-liners.
+- Plots use matplotlib with figsize, title, axis labels, grid, and legends.
+- Before finishing: verify the notebook JSON is valid, all cells render, and code runs.
+
+Series conventions:
+
+- The title cell ends with "This is notebook N of 10 in the **Deep Learning Prerequisites** series."
+- The Introduction has a **Prerequisites** list linking to the specific notebooks in the sibling repositories (relative links like `../../LearningCalculus/coursera/03_gradient_descent/`).
+- The Conclusion ends with a **Next** paragraph hinting at the following notebook's topic.
+- Scaffolded notebooks carry *Outline* bullets in Theory / Worked Examples / Visualizations; when filling a notebook in, replace the outline with the full content — do not leave outline markers behind.
+- Currency dollar signs: never write a literal `$` in prose (PyCharm pairs it with the next math `$`); write amounts as code spans.
+
+## Environment
+
+Python 3 with Jupyter. Run notebooks with `jupyter notebook`.
+
+Two Python environments touch the notebooks: Anaconda (numpy 1.x, `/opt/anaconda3/bin/python`) executes them during authoring, and the user's PyCharm virtualenv (numpy 2.x) runs them interactively. Write numpy code that works in both — keep the `np.trapezoid` shim (`if not hasattr(np, "trapezoid"): np.trapezoid = np.trapz`) in the imports cell, and avoid APIs removed in numpy 2.0 (`np.trapz`, `np.in1d`, `np.row_stack`).
+
+Verify a notebook by executing it in place:
+
+```bash
+/opt/anaconda3/bin/jupyter nbconvert --to notebook --execute --inplace prerequisites/<notebook>.ipynb
+```
+
+## Git
+
+Notebook outputs are stripped on commit via an nbstripout git filter (`.gitattributes` + local git config). In a fresh clone the filter must be re-registered once with `nbstripout --install --attributes .gitattributes`. Never commit notebooks with outputs; local working copies may keep them.
