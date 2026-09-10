@@ -36,10 +36,11 @@ The prerequisites rebuilt in a framework, one notebook per project, each mapping
 | # | Notebook | What it covers | Mirrors |
 |---|---|---|---|
 | 01 | [A Tiny Neural Network in PyTorch](./pytorch/01_tiny_neural_network_in_pytorch.ipynb) | tensors, autograd, `nn.Linear` / `nn.Sequential`, `CrossEntropyLoss`, optimizers, `DataLoader`, state dicts; autograd checked against the hand-derived backward pass | prerequisites 08 |
+| 02 | [A Convolutional Network on Handwritten Digits](./pytorch/02_convolutional_network_on_digits.ipynb) | MNIST as `(N, C, H, W)` tensors, `nn.Conv2d` checked against numpy, `MaxPool2d`, a LeNet-style network at 99% test accuracy vs a dense baseline, learned kernels, confusion matrix, receptive fields measured with autograd, shift robustness | prerequisites 09 |
 
-These notebooks need PyTorch: `pip install torch` (listed as optional in `requirements.txt`).
+These notebooks need PyTorch: `pip install torch` (listed as optional in `requirements.txt`). Datasets are downloaded on first use into `data/` inside the notebook's directory and are not committed.
 
-Planned follow-ups: a convolutional network on handwritten digits and a minimal language model.
+Planned follow-up: a minimal language model built from the transformer block of prerequisites notebook 10.
 
 ### Root Files
 

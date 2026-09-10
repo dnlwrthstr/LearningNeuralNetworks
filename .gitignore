@@ -16,3 +16,6 @@ venv/
 
 # Course videos (transcribed locally, never committed)
 videos/
+
+# Datasets downloaded by the notebooks (never committed)
+data/
