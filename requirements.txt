@@ -8,3 +8,6 @@ nbstripout
 
 # Optional: the pytorch/ notebooks
 torch
+
+# Optional: the mlx/ notebooks (Apple silicon only)
+mlx
