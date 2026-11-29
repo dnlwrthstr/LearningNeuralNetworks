@@ -25,7 +25,7 @@ from viz_style import save as _save
 
 PYTORCH = REPO / "pytorch"
 
-# Values printed by the notebook (CPU run); trained quantities are compared with a tolerance.
+# Values printed by the notebook (Apple-silicon GPU run); trained quantities are compared with a tolerance.
 NOTEBOOK = {
     "loss_A": 1.7971, "loss_B": 1.7805, "loss_C": 1.9141,
     "loss_mix": 1.7245, "loss_poe": 1.7226, "loss_mix_em": 1.7140, "loss_poe_fit": 1.7229,

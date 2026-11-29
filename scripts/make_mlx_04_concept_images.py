@@ -284,8 +284,8 @@ def sheet():
     for xi, v in zip(x + 0.2, mlx_ppl):
         ax.text(xi, v + 0.04, f"{v:.2f}", ha="center", fontsize=9, color=INK)
     ax.set_xticks(x, labels)
-    ax.set_ylim(5, max(mlx_ppl + torch_ppl) + 0.6)
-    ax.set_ylabel("test perplexity (axis from 5)")
+    ax.set_ylim(4.5, max(mlx_ppl + torch_ppl) + 0.6)
+    ax.set_ylabel("test perplexity (axis from 4.5)")
     ax.set_title("Two frameworks, independent runs, one pattern")
     ax.grid(axis="y", zorder=0)
     ax.legend(loc="upper left", fontsize=9.5)
