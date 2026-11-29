@@ -46,13 +46,14 @@ The three notebooks cover a dense network, a convolutional network and a transfo
 
 ### [MLX](./mlx/)
 
-The same three projects in [MLX](https://github.com/ml-explore/mlx), Apple's array framework for Apple silicon, each mirroring its PyTorch counterpart section by section so the two can be read side by side. What is different is the framework's design — lazy evaluation, unified memory, gradients as function transformations (`mx.grad`, `nn.value_and_grad`), parameter trees, `optimizer.update`, channels-last convolutions, `mx.compile` — and each notebook's theory section is a translation guide from PyTorch.
+The same projects in [MLX](https://github.com/ml-explore/mlx), Apple's array framework for Apple silicon, each mirroring its PyTorch counterpart section by section so the two can be read side by side. What is different is the framework's design — lazy evaluation, unified memory, gradients as function transformations (`mx.grad`, `nn.value_and_grad`), parameter trees, `optimizer.update`, channels-last convolutions, `mx.compile` — and each notebook's theory section is a translation guide from PyTorch.
 
 | # | Notebook | MLX-specific content | Mirrors |
 |---|---|---|---|
 | 01 | [A Tiny Neural Network in MLX](./mlx/01_tiny_neural_network_in_mlx.ipynb) | arrays and lazy evaluation, `mx.grad` / `nn.value_and_grad`, parameter trees, `optimizer.update` + `mx.eval`, a compiled step, `safetensors`; gradients checked against the numpy backward pass; gradients of intermediates via `mx.grad`; a `custom_function` ReLU | prerequisites 08, pytorch 01 |
 | 02 | [A Convolutional Network on Handwritten Digits](./mlx/02_convolutional_network_on_digits.ipynb) | channels-last `(N, H, W, C)` images and `(C_out, k, k, C_in)` kernels, `nn.Conv2d` checked against numpy, a compiled step at under a second per epoch, receptive fields via `mx.grad`, `mx.roll` equivariance tests | prerequisites 09, pytorch 02 |
 | 03 | [A Minimal Language Model](./mlx/03_minimal_language_model.ipynb) | hand-written attention checked against numpy and `nn.MultiHeadAttention`'s additive mask, `clip_grad_norm` in a compiled step, `mx.random.categorical` sampling, why weight tying by assignment does nothing in MLX (and `Embedding.as_linear`) | prerequisites 10, pytorch 03 |
+| 04 | [Ensembling Language Models](./mlx/04_ensembling_language_models.ipynb) | mixtures and products of experts with `nn.log_softmax` / `mx.logsumexp`, checked against numpy in float64; ensemble weights fitted as plain functions with `mx.grad` and `optimizer.apply_gradients` (and why MLX's `Adam`/`AdamW` need `bias_correction=True` to match PyTorch); sampling with `mx.random.categorical` on fused log-probabilities; one lazy graph for all members; temperature before vs after fusing; entropy-gated weights | prerequisites 07, pytorch 04 |
 
 These notebooks need MLX: `pip install mlx` (Apple silicon only, listed as optional in `requirements.txt`). If `import mlx.core` fails with "No module named 'mlx.core'", the package is not installed in the active interpreter — the error names the submodule rather than `mlx` because the notebook folder is itself called `mlx`.
 
