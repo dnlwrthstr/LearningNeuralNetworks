@@ -331,11 +331,12 @@ def sheet():
     panel(fig.add_subplot(gs[1, 2]), "What carries over from PyTorch", [
         f"best member {best:.3f} → PoE {L['poe']:.3f} nats per character",
         f"PyTorch 04: {min(PYTORCH_04['A'], PYTORCH_04['B'], PYTORCH_04['C']):.3f} → {PYTORCH_04['poe']:.3f}",
-        r"never worse than the average member (Jensen, AM–GM)",
+        r"never worse than the average member",
+        r"(Jensen for the mixture, AM–GM for PoE)",
         "",
         "raw logits = product of experts; the mixture",
         "needs normalized log-probabilities",
-        "temperature commutes with PoE, not with the mixture",
+        "temperature commutes with PoE, not the mixture",
         "",
         "the weak member C earns little or no weight",
     ], fontsize=11, spacing=0.083)

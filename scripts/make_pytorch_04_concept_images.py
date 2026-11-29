@@ -278,7 +278,7 @@ def sheet():
                                          (0.5, p_mix, "mixture", BLUE), (1.5, p_poe, "product of experts", AQUA)]:
         ax.bar(positions + offset * width, values, width=width * 0.92, color=color, label=label, zorder=2)
         for x, v in zip(positions + offset * width, values):
-            ax.text(x, v + 0.015, f"{v:.3g}", ha="center", fontsize=8.5, color=INK)
+            ax.text(x, v + 0.015, f"{v:.3g}", ha="center", fontsize=7.5, color=INK)
     ax.set_xticks(positions, ["a", "b", "c"])
     ax.set_ylim(0, 1.0)
     ax.set_ylabel("probability")
@@ -299,7 +299,7 @@ def sheet():
     ax.set_xticks(range(len(values)), labels, fontsize=9)
     ax.set_ylim(5, max(values) + 0.7)
     ax.set_ylabel("test perplexity (axis from 5)")
-    ax.set_title("Members, ensembles, C's vocabulary scrambled")
+    ax.set_title("Members, ensembles, C scrambled")
     ax.grid(axis="y", zorder=0)
 
     # [1,0] trace
@@ -335,7 +335,8 @@ def sheet():
     panel(fig.add_subplot(gs[1, 2]), "What the numbers say", [
         f"best member {best:.3f} → PoE {L['poe']:.3f} nats per character",
         f"A+B alone, two seeds of one architecture: {L['AB_poe']:.3f}",
-        r"never worse than the average member (Jensen, AM–GM)",
+        r"never worse than the average member",
+        r"(Jensen for the mixture, AM–GM for PoE)",
         "",
         f"EM weights A, B, C: {em[0]:.2f}, {em[1]:.2f}, {em[2]:.2f}",
         f"free PoE weights: {fit[0]:.2f}, {fit[1]:.2f}, {fit[2]:.2f}  (C below 0)",
