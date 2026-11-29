@@ -38,10 +38,11 @@ The prerequisites rebuilt in a framework, one notebook per project, each mapping
 | 01 | [A Tiny Neural Network in PyTorch](./pytorch/01_tiny_neural_network_in_pytorch.ipynb) | tensors, autograd, `nn.Linear` / `nn.Sequential`, `CrossEntropyLoss`, optimizers, `DataLoader`, state dicts; autograd checked against the hand-derived backward pass | prerequisites 08 |
 | 02 | [A Convolutional Network on Handwritten Digits](./pytorch/02_convolutional_network_on_digits.ipynb) | MNIST as `(N, C, H, W)` tensors, `nn.Conv2d` checked against numpy, `MaxPool2d`, a LeNet-style network at 99% test accuracy vs a dense baseline, learned kernels, confusion matrix, receptive fields measured with autograd, shift robustness | prerequisites 09 |
 | 03 | [A Minimal Language Model](./pytorch/03_minimal_language_model.ipynb) | a character-level GPT on Shakespeare: next-token windows, embeddings, batched causal multi-head attention checked against numpy and `nn.MultiheadAttention`, training against uniform and bigram baselines, perplexity, sampling with temperature and top-k, attention heads inspected, what the causal mask protects against | prerequisites 10, 07 |
+| 04 | [Ensembling Language Models](./pytorch/04_ensembling_language_models.ipynb) | three small GPTs combined per position as a mixture and a product of experts; raw-logit averaging equals the product of experts (shift invariance), the mixture needs log-softmax; sliding-window scoring across context lengths; Jensen and AM–GM bounds checked at every position; a scrambled vocabulary; weights fitted by EM and gradient descent (gradients checked against numpy); ensemble sampling; ensemble vs one model at equal compute | prerequisites 07, pytorch 03 |
 
 These notebooks need PyTorch: `pip install torch` (listed as optional in `requirements.txt`). Datasets are downloaded on first use into `data/` inside the notebook's directory and are not committed.
 
-The three notebooks cover a dense network, a convolutional network and a transformer — the same training loop with different layers in the middle.
+The three notebooks cover a dense network, a convolutional network and a transformer — the same training loop with different layers in the middle. The fourth combines trained language models at the level of their next-token distributions.
 
 ### [MLX](./mlx/)
 
