@@ -673,7 +673,7 @@ def sheet_08_tiny_network():
                      "backward starts from dZ₂ = (P̂ − Y)/N and repeats  dW = Xᵀ dZ,  dX = dZ Wᵀ")
     gs = grid(fig, top=0.84, wspace=0.3)
 
-    panel(fig.add_subplot(gs[0, 0]), "The backward pass, six lines", [
+    panel(fig.add_subplot(gs[0, 0]), "The backward pass, seven lines", [
         r"$dZ_2 = (\hat{P} - Y)/N$          (notebook 07)",
         r"$dW_2 = A_1^\top dZ_2,\quad db_2 = \Sigma_{rows}\, dZ_2$",
         r"$dA_1 = dZ_2\, W_2^\top$",
