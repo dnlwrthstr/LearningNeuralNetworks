@@ -1,6 +1,7 @@
 """Shared look for the generated notebook images: palette, matplotlib defaults, and layout helpers.
 
-Used by the make_*_concept_images.py scripts in this folder (one per lesson folder). Palette: blue/orange/aqua
+Used by the make_*_concept_images.py scripts in this folder (two for prerequisites/, one for
+pytorch/ and mlx/ notebooks 01-03, one each for the two 04 notebooks). Palette: blue/orange/aqua
 categorical slots, a one-hue blue sequential ramp for heatmaps, recessive gray axes and text, light text cards.
 """
 from fractions import Fraction

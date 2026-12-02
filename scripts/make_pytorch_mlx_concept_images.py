@@ -2,8 +2,10 @@
 """Concept sheets for pytorch/ and mlx/ (a tiny network, a CNN on digits, a minimal language model).
 
 One page per notebook that summarizes its central idea. Every number is computed here from
-the same data, seeds, hyperparameters and training runs the notebook uses, and is checked
-against the notebook's printed outputs with asserts. Training on a GPU (Apple MPS for PyTorch,
+the same data, seeds, hyperparameters and training runs the notebook uses, and is checked with
+asserts against the values the notebook prints. Committed notebooks carry no outputs, so those
+values are copied into this script as constants: when a notebook's printed numbers change,
+update them here too. Training on a GPU (Apple MPS for PyTorch,
 Metal for MLX) is not bit-for-bit reproducible across library versions, so trained quantities
 are checked within a small tolerance; everything deterministic is checked exactly.
 
@@ -16,7 +18,13 @@ Images are written to pytorch/img/ and mlx/img/. Needs torch and mlx (Anaconda h
 Training takes about four minutes in all. Set CONCEPT_CACHE=<dir> to cache the computed
 results between runs while iterating on the layout (the cache never goes into the repo).
 
-Run from anywhere:  python scripts/make_pytorch_mlx_concept_images.py
+GPU training is not reproducible, so redrawing a sheet that shows trained results (the 03
+sheets' samples, for example) changes its image even when nothing on it should. To redraw only
+the sheets you changed, name them: an MLX sheet still runs the matching PyTorch computation it
+compares against, but writes only its own image.
+
+Run from anywhere:  python scripts/make_pytorch_mlx_concept_images.py              (all six)
+                    python scripts/make_pytorch_mlx_concept_images.py mlx_03 pytorch_01
 """
 import math
 import os
@@ -1690,10 +1698,25 @@ def sheet_mlx_03():
     save_mlx(fig, name="03_language_model.png")
 
 
+SHEETS = {
+    "pytorch_01": sheet_pytorch_01,
+    "pytorch_02": sheet_pytorch_02,
+    "pytorch_03": sheet_pytorch_03,
+    "mlx_01": sheet_mlx_01,
+    "mlx_02": sheet_mlx_02,
+    "mlx_03": sheet_mlx_03,
+}
+
+
 if __name__ == "__main__":
-    sheet_pytorch_01()
-    sheet_pytorch_02()
-    sheet_pytorch_03()
-    sheet_mlx_01()
-    sheet_mlx_02()
-    sheet_mlx_03()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Draw the concept sheets of pytorch/ and mlx/ notebooks 01-03.")
+    parser.add_argument("sheets", nargs="*", metavar="SHEET",
+                        help=f"sheets to draw, any of: {', '.join(SHEETS)} (default: all six)")
+    selected = parser.parse_args().sheets or list(SHEETS)
+    unknown = [name for name in selected if name not in SHEETS]
+    if unknown:
+        parser.error(f"unknown sheet(s) {', '.join(unknown)}; choose from {', '.join(SHEETS)}")
+    for name in selected:
+        SHEETS[name]()

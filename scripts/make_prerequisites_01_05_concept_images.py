@@ -3,7 +3,9 @@
 
 One page per notebook that summarizes its central idea. Every number is computed here from
 the same vectors, matrices, functions, learning rates and random seeds the notebook uses, and
-is checked against the notebook's printed outputs with asserts.
+is checked with asserts against the values the notebook prints. Those values are written into
+the asserts, because committed notebooks carry no outputs: update them when a notebook's
+printed numbers change.
 Images are written to prerequisites/img/ (01_... to 05_...; notebooks 06-10 have their own script).
 
 Run from anywhere:  python scripts/make_prerequisites_01_05_concept_images.py

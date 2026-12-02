@@ -4,9 +4,11 @@
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters (three
 small GPTs trained in MLX for 1,500 steps each, scored on the validation stream with sliding
 windows), runs the notebook's numpy cross-checks, and checks the trained quantities against the
-notebook's printed outputs within a tolerance (Metal training is not bit-for-bit reproducible).
+values the notebook prints within a tolerance (Metal training is not bit-for-bit reproducible).
+Those values are the NOTEBOOK constants below, copied into this script because committed
+notebooks carry no outputs: update them when the notebook's printed numbers change.
 
-Writes mlx/img/04_ensembling.png. Needs mlx (Apple silicon). Training takes a few minutes. Set
+Writes mlx/img/04_ensembling.png. Needs mlx (Apple silicon). Training takes under a minute. Set
 CONCEPT_CACHE=<dir> to cache the computed results between runs while iterating on the layout.
 
 Run from anywhere:  python scripts/make_mlx_04_concept_images.py

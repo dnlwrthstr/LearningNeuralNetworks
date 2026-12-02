@@ -4,8 +4,9 @@
 One page per notebook that summarizes its central idea. Every number is computed here from
 the same data, weights, learning rates, epochs and random seeds the notebook uses (the
 notebooks share one rng = np.random.default_rng(42) per notebook, so its draws are replayed
-in the notebook's order), and is checked against the notebook's printed outputs or worked
-examples with asserts.
+in the notebook's order), and is checked with asserts against the values the notebook prints
+or its worked examples. Those values are written into the asserts, because committed notebooks
+carry no outputs: update them when a notebook's printed numbers change.
 Images are written to prerequisites/img/ (files 06_... to 10_...).
 
 Run from anywhere:  python scripts/make_prerequisites_06_10_concept_images.py

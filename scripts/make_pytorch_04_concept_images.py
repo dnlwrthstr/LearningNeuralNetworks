@@ -3,9 +3,11 @@
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters (three
 small GPTs trained for 1,500 steps each, scored on the validation stream with sliding windows) and
-checks them against the notebook's printed outputs. Training on a GPU is not bit-for-bit
+checks them against the values the notebook prints. Training on a GPU is not bit-for-bit
 reproducible across devices and library versions, so trained quantities are checked within a
-tolerance; Example 1 is checked exactly.
+tolerance; Example 1 is checked exactly. The values are the NOTEBOOK constants below, copied
+into this script because committed notebooks carry no outputs: update them when the
+notebook's printed numbers change.
 
 Writes pytorch/img/04_ensembling.png. Needs torch. Training takes about two minutes on an
 Apple-silicon GPU. Set CONCEPT_CACHE=<dir> to cache the computed results between runs while
