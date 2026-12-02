@@ -1,13 +1,14 @@
 # Core libraries for running the notebooks
+# (minimum versions only: the notebooks support both numpy 1.x and 2.x)
 jupyter
-numpy
+numpy>=1.20
 pandas
-matplotlib
+matplotlib>=3.5
 sympy
 nbstripout
 
 # Optional: the pytorch/ notebooks
-torch
+torch>=2.0
 
-# Optional: the mlx/ notebooks (Apple silicon only)
-mlx
+# Optional: the mlx/ notebooks (Apple silicon only; skipped elsewhere)
+mlx>=0.31; sys_platform == "darwin" and platform_machine == "arm64"
