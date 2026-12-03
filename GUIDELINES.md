@@ -124,7 +124,7 @@ import sympy as sp             # symbolic derivations, when useful
 - `pytorch/`: torch, mapping every framework call to the prerequisites notebook that built it by hand.
 - `mlx/`: MLX, likewise. Remember that MLX parameters are values in a tree: assigning one array to two attributes does not tie them.
 
-Datasets are downloaded on first use into `data/` inside the notebook's folder and are never committed.
+Datasets are downloaded on first use into `data/` inside the notebook's folder and are never committed. A loader downloads into a temporary file, checks it against a fixed SHA-256, and only then moves it into place, so an interrupted download is never reused. (The MNIST loader also accepts an existing Keras cache, `~/.keras/datasets/mnist.npz`.)
 
 ---
 
