@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, new_figure, grid, panel)
+from viz_style import (REPO, INK, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, dataset_path, new_figure, grid, panel)
 from viz_style import save as _save
 
 PYTORCH = REPO / "pytorch"
@@ -50,7 +50,7 @@ def compute():
     import torch.nn.functional as F
 
     device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    text = (PYTORCH / "data" / "tinyshakespeare.txt").read_text(encoding="utf-8")
+    text = dataset_path(PYTORCH, "tinyshakespeare.txt").read_text(encoding="utf-8")
     chars = sorted(set(text))
     V = len(chars)
     stoi = {ch: i for i, ch in enumerate(chars)}

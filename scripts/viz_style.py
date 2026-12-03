@@ -3,7 +3,9 @@
 Used by the make_*_concept_images.py scripts in this folder (two for prerequisites/, one for
 pytorch/ and mlx/ notebooks 01-03, one each for the two 04 notebooks). Palette: blue/orange/aqua
 categorical slots, a one-hue blue sequential ramp for heatmaps, recessive gray axes and text, light text cards.
+Also dataset_path(), which finds a dataset the notebooks downloaded and checks its SHA-256.
 """
+import hashlib
 from fractions import Fraction
 from pathlib import Path
 
@@ -16,6 +18,30 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 
 REPO = Path(__file__).resolve().parent.parent
+
+# ---------------------------------------------------------------- datasets
+# The files the notebooks' loaders download into <folder>/data/, with the SHA-256 they check.
+DATASET_SHA256 = {
+    "tinyshakespeare.txt": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "mnist.npz": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+}
+
+
+def dataset_path(folder, name):
+    """Path of a dataset in folder/data/ (for MNIST also Keras's cache, like the notebooks' loader),
+    checked against its SHA-256. The scripts never download: a notebook's data cell does that."""
+    candidates = [folder / "data" / name]
+    if name == "mnist.npz":
+        candidates.append(Path.home() / ".keras" / "datasets" / name)
+    for path in candidates:
+        if path.exists():
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if digest != DATASET_SHA256[name]:
+                raise RuntimeError(f"{path} has SHA-256 {digest}, expected {DATASET_SHA256[name]}; "
+                                   "delete it and rerun the notebook's data cell")
+            return path
+    raise FileNotFoundError(f"{name} is not in {folder / 'data'}: run the data cell of a notebook "
+                            f"in {folder.name}/ once to download it")
 
 # ---------------------------------------------------------------- palette
 SURFACE = "#fcfcfb"

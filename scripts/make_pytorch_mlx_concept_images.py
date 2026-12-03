@@ -38,7 +38,7 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import FancyBboxPatch
 
 from viz_style import (REPO, SURFACE, INK, INK2, MUTED, GRID, CARD, BLUE, BLUE_LIGHT, ORANGE, AQUA,
-                       SEQ, new_figure, grid, heat, panel)
+                       SEQ, dataset_path, new_figure, grid, heat, panel)
 from viz_style import save as _save
 
 PYTORCH = REPO / "pytorch"
@@ -50,7 +50,6 @@ ORANGE_LIGHT = "#f8c9b3"
 AQUA_LIGHT = "#b4e6d2"
 CLASS_COLORS = [BLUE, ORANGE, AQUA]
 REGION_CMAP = ListedColormap([BLUE_LIGHT, ORANGE_LIGHT, AQUA_LIGHT])
-MNIST_URL_NOTE = "mnist.npz from data/ or ~/.keras/datasets (the notebooks' loader)"
 
 
 # ================================================================ caching
@@ -208,10 +207,7 @@ SPIRAL_GRID = np.meshgrid(np.linspace(-1.3, 1.3, 250), np.linspace(-1.3, 1.3, 25
 
 
 def load_mnist(folder):
-    for candidate in (folder / "data" / "mnist.npz", Path.home() / ".keras" / "datasets" / "mnist.npz"):
-        if candidate.exists():
-            return np.load(candidate)
-    raise FileNotFoundError("run the notebook once to download " + MNIST_URL_NOTE)
+    return np.load(dataset_path(folder, "mnist.npz"))
 
 
 def cross_correlate_2d(image, kernel, padding=0):
@@ -237,7 +233,7 @@ def receptive_field_by_formula(layers):
 
 
 def load_corpus(folder):
-    return (folder / "data" / "tinyshakespeare.txt").read_text(encoding="utf-8")
+    return dataset_path(folder, "tinyshakespeare.txt").read_text(encoding="utf-8")
 
 
 def bigram_baseline(train_data, val_data, vocab_size):

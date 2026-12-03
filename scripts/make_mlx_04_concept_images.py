@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, new_figure, grid, panel)
+from viz_style import (REPO, INK, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, dataset_path, new_figure, grid, panel)
 from viz_style import save as _save
 
 MLX = REPO / "mlx"
@@ -46,7 +46,7 @@ def compute():
     import mlx.nn as nn
     import mlx.optimizers as optim
 
-    text = (MLX / "data" / "tinyshakespeare.txt").read_text(encoding="utf-8")
+    text = dataset_path(MLX, "tinyshakespeare.txt").read_text(encoding="utf-8")
     chars = sorted(set(text))
     V = len(chars)
     stoi = {ch: i for i, ch in enumerate(chars)}
