@@ -1116,8 +1116,8 @@ def sheet_mlx_01():
         "Unified memory: no .to(device), no .cpu().",
         "",
         "No DataLoader: permutation + slices (nb 05).",
-        "mx.compile traces the step once and replays",
-        "the fused graph; model and optimizer are its state.",
+        "mx.compile traces the step once and replays the",
+        "fused graph; model and optimizer are its state.",
     ], fontsize=12, spacing=0.083)
     save_mlx(fig, name="01_tiny_network.png")
 
@@ -1675,7 +1675,7 @@ def sheet_mlx_03():
                 fontsize=10)
     ax.set_ylim(1.6, 1.82)
     ax.set_xticks(range(3), ["untied", "head.weight =\nemb.weight", "as_linear\n(truly tied)"], fontsize=10)
-    ax.set_ylabel("val loss after 1,500 steps (d = 64)")
+    ax.set_ylabel("val loss, 1,500 steps, d = 64 (axis from 1.6)")
     ax.grid(axis="y", zorder=0)
     ax.set_title("Assigning a parameter copies a value", fontsize=12.5)
 

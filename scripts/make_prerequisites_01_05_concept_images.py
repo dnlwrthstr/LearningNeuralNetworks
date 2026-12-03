@@ -892,7 +892,7 @@ def sheet_05_gradient_descent():
         ax.semilogy(np.linspace(0, 20, len(losses)), losses, color=color,
                     linewidth=2 if len(losses) < 100 else 0.8, alpha=0.9,
                     label=f"{name}: {losses[-1]:.3f}")
-    ax.axhline(floor, color=INK2, linestyle="--", linewidth=1.2, label=f"noise floor {floor:.3f}")
+    ax.axhline(floor, color=INK2, linestyle="--", linewidth=1.2, label=f"true weights (noise floor): {floor:.3f}")
     ax.set_xlabel("epochs")
     ax.set_ylabel("full-data MSE (log)")
     ax.grid(True, which="major")
