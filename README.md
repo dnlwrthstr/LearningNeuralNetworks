@@ -8,6 +8,8 @@ This is the fourth repository of a series. The other three supply the foundation
 - [LearningCalculus](../LearningCalculus/) — derivatives, the chain rule, gradients, gradient descent, Newton's method.
 - [LearningProbability](../LearningProbability/) — distributions, expected value, joint distributions, maximum likelihood.
 
+A fifth repository, [LearningDifferentialEquations](../LearningDifferentialEquations/), supplies the mathematics of continuous change used by the `dynamics/` folder below.
+
 ## Project Structure
 
 ### [Prerequisites](./prerequisites/)
@@ -60,6 +62,19 @@ The same projects in [MLX](https://github.com/ml-explore/mlx), Apple's array fra
 These notebooks need MLX: `pip install mlx` (Apple silicon only, listed as optional in `requirements.txt`). If `import mlx.core` fails with "No module named 'mlx.core'", the package is not installed in the active interpreter — the error names the submodule rather than `mlx` because the notebook folder is itself called `mlx`.
 
 **Status:** complete. All four notebooks execute end to end.
+
+### [Dynamics](./dynamics/)
+
+Training and generation seen as differential equations: each notebook takes a result from [LearningDifferentialEquations](../LearningDifferentialEquations/) and applies it to a network, in numpy, building on the prerequisites.
+
+| # | Notebook | What it covers | Builds on |
+|---|---|---|---|
+| 01 | Gradient Flow | gradient descent as Euler's method on dθ/dt = −∇L, the stability limit on the learning rate (h < 2/λ_max of the Hessian), edge of stability | prerequisites 05; DE 03, 05, 06 |
+| 02 | Momentum as a Heavy Ball | momentum as a damped second-order ODE, under- and overdamping, the best momentum on a quadratic, Nesterov | prerequisites 05; DE 04, 05 |
+| 03 | Residual Networks and Neural ODEs | a residual block as one Euler step, depth as time, neural ODEs trained with the adjoint method (checked against finite differences) | prerequisites 06, 08, 10; DE 03 |
+| 04 | Diffusion Models | a forward noising SDE, the score, the reverse SDE, a small score network trained on 2-D toy data and sampled with Euler–Maruyama | prerequisites 08; DE 07, 08; LearningProbability |
+
+**Status:** planned. The notebooks will be written after the corresponding LearningDifferentialEquations notebooks.
 
 ### [Scripts](./scripts/)
 
