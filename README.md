@@ -88,10 +88,10 @@ Training and generation seen as differential equations: each notebook takes a re
 |---|---|---|---|
 | 01 | [Gradient Flow](./04_dynamics/01_gradient_flow.ipynb) | gradient descent as Euler's method on dθ/dt = −∇L, the stability limit η < 2/λ_max and the cost of conditioning, sharpness, large learning rates selecting flat minima, the modified loss L + η/4 ‖∇L‖², progressive sharpening and the edge of stability on a 37-parameter network | prerequisites 05, 06, 08; DE 03, 05, 06 |
 | 02 | [Momentum as a Heavy Ball](./04_dynamics/02_momentum_as_a_heavy_ball.ipynb) | momentum as a discretized damped oscillator, one friction for all curvatures, √κ steps instead of κ, Polyak's parameters, choosing β (and the divergence below the stability threshold), Nesterov as heavy ball with curvature-proportional friction, inertia on Rosenbrock and a rippled loss, a convex function on which tuned heavy ball cycles | prerequisites 05; dynamics 01; DE 04, 05 |
-| 03 | Residual Networks and Neural ODEs | a residual block as one Euler step, depth as time, neural ODEs trained with the adjoint method (checked against finite differences) | prerequisites 06, 08, 10; DE 03 |
+| 03 | [Residual Networks and Neural ODEs](./04_dynamics/03_residual_networks_and_neural_odes.ipynb) | a residual block as one Euler step and depth as time, neural ODEs with a hand-written adjoint (checked against finite differences), backpropagation through a ResNet as a discretized adjoint, why flows cannot tear (a 2-D flow cannot cleanly separate concentric circles, an augmented 3-D one can), unstable backward reconstruction, stiffening during training | prerequisites 05, 06, 08, 10; DE 01, 03, 05 |
 | 04 | Diffusion Models | a forward noising SDE, the score, the reverse SDE, a small score network trained on 2-D toy data and sampled with Euler–Maruyama | prerequisites 08; DE 07, 08; LearningProbability |
 
-**Status:** in progress. Notebooks 01 and 02 are complete and execute end to end; 03 and 04 are planned (all LearningDifferentialEquations notebooks they build on are complete).
+**Status:** in progress. Notebooks 01–03 are complete and execute end to end; 04 is planned (all LearningDifferentialEquations notebooks it builds on are complete).
 
 ### [Scripts](./scripts/)
 
