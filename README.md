@@ -8,39 +8,56 @@ This is the fourth repository of a series. The other three supply the foundation
 - [LearningCalculus](../LearningCalculus/) — derivatives, the chain rule, gradients, gradient descent, Newton's method.
 - [LearningProbability](../LearningProbability/) — distributions, expected value, joint distributions, maximum likelihood.
 
-A fifth repository, [LearningDifferentialEquations](../LearningDifferentialEquations/), supplies the mathematics of continuous change used by the `dynamics/` folder below.
+A fifth repository, [LearningDifferentialEquations](../LearningDifferentialEquations/), supplies the mathematics of continuous change used by the `04_dynamics/` folder below.
 
 ## Project Structure
 
-### [Prerequisites](./prerequisites/)
+### [Prerequisites](./00_prerequisites/)
 
 The mathematical building blocks of deep learning, in the order they are needed, built entirely in numpy. Every notebook links back to the specific notebooks in the three foundation repositories it relies on.
 
 | # | Notebook | What it covers | Where it shows up |
 |---|---|---|---|
-| 01 | [Vectors and Dot Products](./prerequisites/01_vectors_and_dot_products.ipynb) | dot product, norm, angle, cosine similarity | a neuron; attention scores; embeddings |
-| 02 | [Matrix Multiplication as Transformation](./prerequisites/02_matrix_multiplication_as_transformation.ipynb) | shapes, row/column/geometric views, batching | every dense layer |
-| 03 | [Nonlinearities and Activation Functions](./prerequisites/03_activation_functions.ipynb) | sigmoid, tanh, ReLU, GELU; why stacking linear layers is pointless | between every two layers |
-| 04 | [The Chain Rule and Computation Graphs](./prerequisites/04_chain_rule_and_computation_graphs.ipynb) | multivariable chain rule, Jacobians, finite-difference checks | backpropagation |
-| 05 | [Gradient Descent](./prerequisites/05_gradient_descent.ipynb) | learning rate, SGD, momentum, Adam | every training loop |
-| 06 | [Backpropagation from Scratch](./prerequisites/06_backpropagation_from_scratch.ipynb) | a scalar autograd engine in ~80 lines | `loss.backward()` |
-| 07 | [Softmax and Cross-Entropy](./prerequisites/07_softmax_and_cross_entropy.ipynb) | categorical distribution, negative log-likelihood, the gradient p − y | the output layer of every classifier |
-| 08 | [A Tiny Neural Network in NumPy](./prerequisites/08_tiny_neural_network_in_numpy.ipynb) | forward, loss, backward, update — end to end | capstone of the prerequisites |
-| 09 | [Convolution](./prerequisites/09_convolution.ipynb) | 1-D/2-D convolution, filters, weight sharing, the convolution theorem (FFT) | CNNs |
-| 10 | [Attention](./prerequisites/10_attention.ipynb) | queries/keys/values, scaled dot-product attention, positional encodings, masks | transformers |
+| 01 | [Vectors and Dot Products](./00_prerequisites/01_vectors_and_dot_products.ipynb) | dot product, norm, angle, cosine similarity | a neuron; attention scores; embeddings |
+| 02 | [Matrix Multiplication as Transformation](./00_prerequisites/02_matrix_multiplication_as_transformation.ipynb) | shapes, row/column/geometric views, batching | every dense layer |
+| 03 | [Nonlinearities and Activation Functions](./00_prerequisites/03_activation_functions.ipynb) | sigmoid, tanh, ReLU, GELU; why stacking linear layers is pointless | between every two layers |
+| 04 | [The Chain Rule and Computation Graphs](./00_prerequisites/04_chain_rule_and_computation_graphs.ipynb) | multivariable chain rule, Jacobians, finite-difference checks | backpropagation |
+| 05 | [Gradient Descent](./00_prerequisites/05_gradient_descent.ipynb) | learning rate, SGD, momentum, Adam | every training loop |
+| 06 | [Backpropagation from Scratch](./00_prerequisites/06_backpropagation_from_scratch.ipynb) | a scalar autograd engine in ~80 lines | `loss.backward()` |
+| 07 | [Softmax and Cross-Entropy](./00_prerequisites/07_softmax_and_cross_entropy.ipynb) | categorical distribution, negative log-likelihood, the gradient p − y | the output layer of every classifier |
+| 08 | [A Tiny Neural Network in NumPy](./00_prerequisites/08_tiny_neural_network_in_numpy.ipynb) | forward, loss, backward, update — end to end | capstone of the prerequisites |
+| 09 | [Convolution](./00_prerequisites/09_convolution.ipynb) | 1-D/2-D convolution, filters, weight sharing, the convolution theorem (FFT) | CNNs |
+| 10 | [Attention](./00_prerequisites/10_attention.ipynb) | queries/keys/values, scaled dot-product attention, positional encodings, masks | transformers |
 
 **Status:** complete. Every notebook has full theory, worked examples, numpy code checked against finite differences where gradients are involved, visualizations, and three tiers of exercises with solutions. All notebooks execute end to end.
 
-### [PyTorch](./pytorch/)
+### [GPT](./01_gpt/)
+
+One path from a single neuron to a GPT in six steps, **each fixing the one before**, in numpy: every forward and backward pass is written by hand and checked against finite differences. The six steps follow the outline of the video [The Entire Architecture Behind AI, Explained From Zero to GPT](https://www.youtube.com/watch?v=VeDkXDlAnjM) (Latent Theory). The prerequisites hold the full mathematics; these notebooks tell the story at a quicker pace, refer back to the prerequisites for the derivations, and spend their space on what each step adds.
+
+| # | Notebook | What it covers | Fixes | Leaves |
+|---|---|---|---|---|
+| 01 | [One Neuron](./01_gpt/01_one_neuron.ipynb) | a weighted vote and a threshold; weights as a direction, bias as an offset; logic gates by hand; the sigmoid as a soft decision | — | the weights come from our heads |
+| 02 | [Teach It to Learn](./01_gpt/02_teach_it_to_learn.ipynb) | a loss to follow downhill, the gradient $(p - y)x$, gradient descent, the perceptron rule; the neuron trained, then stuck on XOR and the spiral | hand-set weights | one neuron draws only a straight line |
+| 03 | [Make It Deep](./01_gpt/03_make_it_deep.ipynb) | hidden layers as a change of coordinates, XOR and the spiral solved, depth as folding; vanishing gradients and the residual connections and normalization that fix them | the straight line | inputs are coordinates, not words |
+| 04 | [Words Into Numbers](./01_gpt/04_words_into_numbers.ipynb) | one-hot vectors, characters, words and byte-pair encoding, learned embeddings, a neural n-gram language model on Shakespeare | text as numbers | a fixed window with a weight per position |
+| 05 | [Words Look at Each Other](./01_gpt/05_words_look_at_each_other.ipynb) | causal self-attention and position embeddings in a language model, trained with a hand-written backward pass | the fixed window | attention only mixes; one layer, no depth |
+| 06 | [The Whole Machine](./01_gpt/06_the_whole_machine.ipynb) | the transformer block (layer norm, attention, MLP, residuals), a small GPT trained in numpy, sampling, a KV cache, and the scale of GPT-2 and GPT-3 | depth and computation per token | — |
+
+Notebooks 04–06 use the Tiny Shakespeare corpus of `02_pytorch/03`, downloaded into `01_gpt/data/` on first use. Notebooks 05 and 06 score their models on identical validation windows; 04 uses the same seed with shorter windows. At this size, the numpy GPT of notebook 06 is far ahead of notebook 05's models but only about level with notebook 04's well-tuned n-gram model at the same context. Its advantage shows with scale, as `02_pytorch/03` demonstrates. The whole series runs in about ten minutes on a laptop CPU.
+
+**Status:** complete. All six notebooks execute end to end.
+
+### [PyTorch](./02_pytorch/)
 
 The prerequisites rebuilt in a framework, one notebook per project, each mapping every framework call back to the notebook that built it by hand.
 
 | # | Notebook | What it covers | Mirrors |
 |---|---|---|---|
-| 01 | [A Tiny Neural Network in PyTorch](./pytorch/01_tiny_neural_network_in_pytorch.ipynb) | tensors, autograd, `nn.Linear` / `nn.Sequential`, `CrossEntropyLoss`, optimizers, `DataLoader`, state dicts; autograd checked against the hand-derived backward pass | prerequisites 08 |
-| 02 | [A Convolutional Network on Handwritten Digits](./pytorch/02_convolutional_network_on_digits.ipynb) | MNIST as `(N, C, H, W)` tensors, `nn.Conv2d` checked against numpy, `MaxPool2d`, a LeNet-style network at 99% test accuracy vs a dense baseline, learned kernels, confusion matrix, receptive fields measured with autograd, shift robustness | prerequisites 09 |
-| 03 | [A Minimal Language Model](./pytorch/03_minimal_language_model.ipynb) | a character-level GPT on Shakespeare: next-token windows, embeddings, batched causal multi-head attention checked against numpy and `nn.MultiheadAttention`, training against uniform and bigram baselines, perplexity, sampling with temperature and top-k, attention heads inspected, what the causal mask protects against | prerequisites 10, 07 |
-| 04 | [Ensembling Language Models](./pytorch/04_ensembling_language_models.ipynb) | three small GPTs combined per position as a mixture and a product of experts; raw-logit averaging equals the product of experts (shift invariance), the mixture needs log-softmax; sliding-window scoring across context lengths; Jensen and AM–GM bounds checked at every position; a scrambled vocabulary; weights fitted by EM and gradient descent (gradients checked against numpy); ensemble sampling; ensemble vs one model at equal compute | prerequisites 07, pytorch 03 |
+| 01 | [A Tiny Neural Network in PyTorch](./02_pytorch/01_tiny_neural_network_in_pytorch.ipynb) | tensors, autograd, `nn.Linear` / `nn.Sequential`, `CrossEntropyLoss`, optimizers, `DataLoader`, state dicts; autograd checked against the hand-derived backward pass | prerequisites 08 |
+| 02 | [A Convolutional Network on Handwritten Digits](./02_pytorch/02_convolutional_network_on_digits.ipynb) | MNIST as `(N, C, H, W)` tensors, `nn.Conv2d` checked against numpy, `MaxPool2d`, a LeNet-style network at 99% test accuracy vs a dense baseline, learned kernels, confusion matrix, receptive fields measured with autograd, shift robustness | prerequisites 09 |
+| 03 | [A Minimal Language Model](./02_pytorch/03_minimal_language_model.ipynb) | a character-level GPT on Shakespeare: next-token windows, embeddings, batched causal multi-head attention checked against numpy and `nn.MultiheadAttention`, training against uniform and bigram baselines, perplexity, sampling with temperature and top-k, attention heads inspected, what the causal mask protects against | prerequisites 10, 07 |
+| 04 | [Ensembling Language Models](./02_pytorch/04_ensembling_language_models.ipynb) | three small GPTs combined per position as a mixture and a product of experts; raw-logit averaging equals the product of experts (shift invariance), the mixture needs log-softmax; sliding-window scoring across context lengths; Jensen and AM–GM bounds checked at every position; a scrambled vocabulary; weights fitted by EM and gradient descent (gradients checked against numpy); ensemble sampling; ensemble vs one model at equal compute | prerequisites 07, pytorch 03 |
 
 These notebooks need PyTorch: `pip install torch` (listed as optional in `requirements.txt`). Datasets are downloaded on first use into `data/` inside the notebook's directory, checked against a SHA-256 hash, and never committed; if `data/` has no MNIST but Keras's cache (`~/.keras/datasets/mnist.npz`) does, that copy is used instead.
 
@@ -48,39 +65,22 @@ The first three notebooks cover a dense network, a convolutional network and a t
 
 **Status:** complete. All four notebooks execute end to end.
 
-### [MLX](./mlx/)
+### [MLX](./03_mlx/)
 
 The same projects in [MLX](https://github.com/ml-explore/mlx), Apple's array framework for Apple silicon, each mirroring its PyTorch counterpart section by section so the two can be read side by side. What is different is the framework's design — lazy evaluation, unified memory, gradients as function transformations (`mx.grad`, `nn.value_and_grad`), parameter trees, `optimizer.update`, channels-last convolutions, `mx.compile` — and each notebook's theory section is a translation guide from PyTorch.
 
 | # | Notebook | MLX-specific content | Mirrors |
 |---|---|---|---|
-| 01 | [A Tiny Neural Network in MLX](./mlx/01_tiny_neural_network_in_mlx.ipynb) | arrays and lazy evaluation, `mx.grad` / `nn.value_and_grad`, parameter trees, `optimizer.update` + `mx.eval`, a compiled step, `safetensors`; gradients checked against the numpy backward pass; gradients of intermediates via `mx.grad`; a `custom_function` ReLU | prerequisites 08, pytorch 01 |
-| 02 | [A Convolutional Network on Handwritten Digits](./mlx/02_convolutional_network_on_digits.ipynb) | channels-last `(N, H, W, C)` images and `(C_out, k, k, C_in)` kernels, `nn.Conv2d` checked against numpy, a compiled step at about a second per epoch, receptive fields via `mx.grad`, `mx.roll` equivariance tests | prerequisites 09, pytorch 02 |
-| 03 | [A Minimal Language Model](./mlx/03_minimal_language_model.ipynb) | hand-written attention checked against numpy and `nn.MultiHeadAttention`'s additive mask, `clip_grad_norm` in a compiled step, `mx.random.categorical` sampling, why weight tying by assignment does nothing in MLX (and `Embedding.as_linear`) | prerequisites 10, pytorch 03 |
-| 04 | [Ensembling Language Models](./mlx/04_ensembling_language_models.ipynb) | mixtures and products of experts with `nn.log_softmax` / `mx.logsumexp`, checked against numpy in float64; ensemble weights fitted as plain functions with `mx.grad` and `optimizer.apply_gradients` (and why MLX's `Adam`/`AdamW` need `bias_correction=True` to match PyTorch); sampling with `mx.random.categorical` on fused log-probabilities; one lazy graph for all members; temperature before vs after fusing; entropy-gated weights | prerequisites 07, pytorch 04 |
+| 01 | [A Tiny Neural Network in MLX](./03_mlx/01_tiny_neural_network_in_mlx.ipynb) | arrays and lazy evaluation, `mx.grad` / `nn.value_and_grad`, parameter trees, `optimizer.update` + `mx.eval`, a compiled step, `safetensors`; gradients checked against the numpy backward pass; gradients of intermediates via `mx.grad`; a `custom_function` ReLU | prerequisites 08, pytorch 01 |
+| 02 | [A Convolutional Network on Handwritten Digits](./03_mlx/02_convolutional_network_on_digits.ipynb) | channels-last `(N, H, W, C)` images and `(C_out, k, k, C_in)` kernels, `nn.Conv2d` checked against numpy, a compiled step at about a second per epoch, receptive fields via `mx.grad`, `mx.roll` equivariance tests | prerequisites 09, pytorch 02 |
+| 03 | [A Minimal Language Model](./03_mlx/03_minimal_language_model.ipynb) | hand-written attention checked against numpy and `nn.MultiHeadAttention`'s additive mask, `clip_grad_norm` in a compiled step, `mx.random.categorical` sampling, why weight tying by assignment does nothing in MLX (and `Embedding.as_linear`) | prerequisites 10, pytorch 03 |
+| 04 | [Ensembling Language Models](./03_mlx/04_ensembling_language_models.ipynb) | mixtures and products of experts with `nn.log_softmax` / `mx.logsumexp`, checked against numpy in float64; ensemble weights fitted as plain functions with `mx.grad` and `optimizer.apply_gradients` (and why MLX's `Adam`/`AdamW` need `bias_correction=True` to match PyTorch); sampling with `mx.random.categorical` on fused log-probabilities; one lazy graph for all members; temperature before vs after fusing; entropy-gated weights | prerequisites 07, pytorch 04 |
 
-These notebooks need MLX: `pip install mlx` (Apple silicon only, listed as optional in `requirements.txt`). If `import mlx.core` fails with "No module named 'mlx.core'", the package is not installed in the active interpreter — the error names the submodule rather than `mlx` because the notebook folder is itself called `mlx`.
+These notebooks need MLX: `pip install mlx` (Apple silicon only, listed as optional in `requirements.txt`). If `import mlx.core` fails with "No module named 'mlx.core'", the package is not installed in the active interpreter.
 
 **Status:** complete. All four notebooks execute end to end.
 
-### [GPT](./gpt/)
-
-One path from a single neuron to a GPT in six steps, **each fixing the one before**, in numpy: every forward and backward pass is written by hand and checked against finite differences. The six steps follow the outline of the video [The Entire Architecture Behind AI, Explained From Zero to GPT](https://www.youtube.com/watch?v=VeDkXDlAnjM) (Latent Theory). The prerequisites hold the full mathematics; these notebooks tell the story at a quicker pace, refer back to the prerequisites for the derivations, and spend their space on what each step adds.
-
-| # | Notebook | What it covers | Fixes | Leaves |
-|---|---|---|---|---|
-| 01 | [One Neuron](./gpt/01_one_neuron.ipynb) | a weighted vote and a threshold; weights as a direction, bias as an offset; logic gates by hand; the sigmoid as a soft decision | — | the weights come from our heads |
-| 02 | [Teach It to Learn](./gpt/02_teach_it_to_learn.ipynb) | a loss to follow downhill, the gradient $(p - y)x$, gradient descent, the perceptron rule; the neuron trained, then stuck on XOR and the spiral | hand-set weights | one neuron draws only a straight line |
-| 03 | [Make It Deep](./gpt/03_make_it_deep.ipynb) | hidden layers as a change of coordinates, XOR and the spiral solved, depth as folding; vanishing gradients and the residual connections and normalization that fix them | the straight line | inputs are coordinates, not words |
-| 04 | [Words Into Numbers](./gpt/04_words_into_numbers.ipynb) | one-hot vectors, characters, words and byte-pair encoding, learned embeddings, a neural n-gram language model on Shakespeare | text as numbers | a fixed window with a weight per position |
-| 05 | [Words Look at Each Other](./gpt/05_words_look_at_each_other.ipynb) | causal self-attention and position embeddings in a language model, trained with a hand-written backward pass | the fixed window | attention only mixes; one layer, no depth |
-| 06 | [The Whole Machine](./gpt/06_the_whole_machine.ipynb) | the transformer block (layer norm, attention, MLP, residuals), a small GPT trained in numpy, sampling, a KV cache, and the scale of GPT-2 and GPT-3 | depth and computation per token | — |
-
-Notebooks 04–06 use the Tiny Shakespeare corpus of `pytorch/03`, downloaded into `gpt/data/` on first use. Notebooks 05 and 06 score their models on identical validation windows; 04 uses the same seed with shorter windows. At this size, the numpy GPT of notebook 06 is far ahead of notebook 05's models but only about level with notebook 04's well-tuned n-gram model at the same context. Its advantage shows with scale, as `pytorch/03` demonstrates. The whole series runs in about ten minutes on a laptop CPU.
-
-**Status:** complete. All six notebooks execute end to end.
-
-### [Dynamics](./dynamics/)
+### [Dynamics](./04_dynamics/)
 
 Training and generation seen as differential equations: each notebook takes a result from [LearningDifferentialEquations](../LearningDifferentialEquations/) and applies it to a network, in numpy, building on the prerequisites.
 

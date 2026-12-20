@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for pytorch/04_ensembling_language_models.ipynb.
+"""Concept sheet for 02_pytorch/04_ensembling_language_models.ipynb.
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters (three
 small GPTs trained for 1,500 steps each, scored on the validation stream with sliding windows) and
@@ -9,7 +9,7 @@ tolerance; Example 1 is checked exactly. The values are the NOTEBOOK constants b
 into this script because committed notebooks carry no outputs: update them when the
 notebook's printed numbers change.
 
-Writes pytorch/img/04_ensembling.png. Needs torch. Training takes about two minutes on an
+Writes 02_pytorch/img/04_ensembling.png. Needs torch. Training takes about two minutes on an
 Apple-silicon GPU. Set CONCEPT_CACHE=<dir> to cache the computed results between runs while
 iterating on the layout (the cache never goes into the repo).
 
@@ -25,7 +25,7 @@ import numpy as np
 from viz_style import (REPO, INK, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, dataset_path, new_figure, grid, panel)
 from viz_style import save as _save
 
-PYTORCH = REPO / "pytorch"
+PYTORCH = REPO / "02_pytorch"
 
 # Values printed by the notebook (Apple-silicon GPU run); trained quantities are compared with a tolerance.
 NOTEBOOK = {

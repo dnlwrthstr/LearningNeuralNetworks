@@ -7,8 +7,8 @@ matplotlib>=3.5
 sympy
 nbstripout
 
-# Optional: the pytorch/ notebooks
+# Optional: the 02_pytorch/ notebooks
 torch>=2.0
 
-# Optional: the mlx/ notebooks (Apple silicon only; skipped elsewhere)
+# Optional: the 03_mlx/ notebooks (Apple silicon only; skipped elsewhere)
 mlx>=0.31; sys_platform == "darwin" and platform_machine == "arm64"

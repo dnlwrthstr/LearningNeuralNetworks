@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheets for pytorch/ and mlx/ (a tiny network, a CNN on digits, a minimal language model).
+"""Concept sheets for 02_pytorch/ and 03_mlx/ (a tiny network, a CNN on digits, a minimal language model).
 
 One page per notebook that summarizes its central idea. Every number is computed here from
 the same data, seeds, hyperparameters and training runs the notebook uses, and is checked with
@@ -14,7 +14,7 @@ pieces by hand; the MLX sheets show the translation (functional gradients, param
 lazy evaluation, channels-last convolutions, additive masks) and the cross-checks of their
 results against numpy and the PyTorch runs.
 
-Images are written to pytorch/img/ and mlx/img/. Needs torch and mlx (Anaconda has both).
+Images are written to 02_pytorch/img/ and 03_mlx/img/. Needs torch and mlx (Anaconda has both).
 Training takes about four minutes in all. Set CONCEPT_CACHE=<dir> to cache the computed
 results between runs while iterating on the layout (the cache never goes into the repo).
 
@@ -41,8 +41,8 @@ from viz_style import (REPO, SURFACE, INK, INK2, MUTED, GRID, CARD, BLUE, BLUE_L
                        SEQ, dataset_path, new_figure, grid, heat, panel)
 from viz_style import save as _save
 
-PYTORCH = REPO / "pytorch"
-MLX = REPO / "mlx"
+PYTORCH = REPO / "02_pytorch"
+MLX = REPO / "03_mlx"
 save_pytorch = partial(_save, folder=PYTORCH / "img")
 save_mlx = partial(_save, folder=MLX / "img")
 
@@ -1707,7 +1707,7 @@ SHEETS = {
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Draw the concept sheets of pytorch/ and mlx/ notebooks 01-03.")
+    parser = argparse.ArgumentParser(description="Draw the concept sheets of 02_pytorch/ and 03_mlx/ notebooks 01-03.")
     parser.add_argument("sheets", nargs="*", metavar="SHEET",
                         help=f"sheets to draw, any of: {', '.join(SHEETS)} (default: all six)")
     selected = parser.parse_args().sheets or list(SHEETS)

@@ -1,8 +1,8 @@
 """Shared look for the generated notebook images: palette, matplotlib defaults, and layout helpers.
 
-Used by the make_*_concept_images.py scripts in this folder (two for prerequisites/, one for
-pytorch/ and mlx/ notebooks 01-03, one each for the two 04 notebooks,
-one each for the six gpt/ notebooks). Palette: blue/orange/aqua
+Used by the make_*_concept_images.py scripts in this folder (two for 00_prerequisites/, one for
+02_pytorch/ and 03_mlx/ notebooks 01-03, one each for the two 04 notebooks,
+one each for the six 01_gpt/ notebooks). Palette: blue/orange/aqua
 categorical slots, a one-hue blue sequential ramp for heatmaps, recessive gray axes and text, light text cards.
 Also dataset_path(), which finds a dataset the notebooks downloaded and checks its SHA-256.
 """

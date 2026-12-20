@@ -2,21 +2,21 @@
 
 The specification every notebook in this repository follows. Read it before creating or editing a notebook.
 
-The repository teaches the mathematics of neural networks in these folders:
+The repository teaches the mathematics of neural networks in five numbered folders, in reading order:
 
-- `prerequisites/` — ten notebooks, from dot products to attention, built entirely in numpy.
-- `pytorch/` — four projects (a dense network, a CNN on digits, a small GPT, an ensemble of GPTs) rebuilt in PyTorch.
-- `mlx/` — the same four projects in Apple's MLX, mirroring the PyTorch notebooks section by section.
-- `gpt/` — six notebooks from one neuron to a GPT, each step fixing the one before, in numpy.
-- `dynamics/` — training and generation as differential equations (gradient flow, momentum, neural ODEs, diffusion), in numpy.
+- `00_prerequisites/` — ten notebooks, from dot products to attention, built entirely in numpy.
+- `01_gpt/` — six notebooks from one neuron to a GPT, each step fixing the one before, in numpy.
+- `02_pytorch/` — four projects (a dense network, a CNN on digits, a small GPT, an ensemble of GPTs) rebuilt in PyTorch.
+- `03_mlx/` — the same four projects in Apple's MLX, mirroring the PyTorch notebooks section by section.
+- `04_dynamics/` — training and generation as differential equations (gradient flow, momentum, neural ODEs, diffusion), in numpy.
 
-It is the fourth repository of a series and builds on the other three: `../LearningLinearAlgebra`, `../LearningCalculus` and `../LearningProbability`; `dynamics/` also builds on `../LearningDifferentialEquations`.
+It is the fourth repository of a series and builds on the other three: `../LearningLinearAlgebra`, `../LearningCalculus` and `../LearningProbability`; `04_dynamics/` also builds on `../LearningDifferentialEquations`.
 
 ---
 
 ## Golden Rule
 
-Every notebook should help the learner **understand**, **see** and **apply** the concept — and nothing in it should be hidden. In `prerequisites/` every operation is built by hand in numpy; in `pytorch/` and `mlx/` every framework call is tied back to the notebook that built it by hand.
+Every notebook should help the learner **understand**, **see** and **apply** the concept — and nothing in it should be hidden. In `00_prerequisites/` every operation is built by hand in numpy; in `02_pytorch/` and `03_mlx/` every framework call is tied back to the notebook that built it by hand.
 
 ---
 
@@ -54,25 +54,25 @@ Every notebook has these sections, in this order, with these numbered headings.
 
 `# Title`, a paragraph describing what the notebook builds and why, and a closing sentence that places it in its series:
 
-- `prerequisites/`: "This is notebook N of 10 in the **Deep Learning Prerequisites** series."
-- `pytorch/`: "It is the PyTorch companion of prerequisites notebook NN and the Mth notebook of the **pytorch** series."
-- `mlx/`: "It is the MLX companion of prerequisites notebook NN (and of PyTorch notebook NN) and the Mth notebook of the **mlx** series."
-- `gpt/`: "It is notebook N of 6 in the **gpt** series, which builds a GPT from a single neuron in six steps, each fixing the one before."
-- `dynamics/`: "It applies differential equations notebook NN to prerequisites notebook NN and is the Mth notebook of the **dynamics** series."
+- `00_prerequisites/`: "This is notebook N of 10 in the **Deep Learning Prerequisites** series."
+- `02_pytorch/`: "It is the PyTorch companion of prerequisites notebook NN and the Mth notebook of the **pytorch** series."
+- `03_mlx/`: "It is the MLX companion of prerequisites notebook NN (and of PyTorch notebook NN) and the Mth notebook of the **mlx** series."
+- `01_gpt/`: "It is notebook N of 6 in the **gpt** series, which builds a GPT from a single neuron in six steps, each fixing the one before."
+- `04_dynamics/`: "It applies differential equations notebook NN to prerequisites notebook NN and is the Mth notebook of the **dynamics** series."
 
 ### 1. Introduction
 
 - **Why this matters** — why the topic matters and where it shows up in real networks.
 - **What you will be able to do** — concrete skills.
 - **Prerequisites** — a list of links:
-  - In `prerequisites/`: the earlier notebooks of the series, and the specific notebooks in the sibling repositories the topic relies on, as relative links (`../../LearningCalculus/coursera/03_gradient_descent/`). Link a specific folder or notebook, never a whole course.
-  - In `pytorch/` and `mlx/`: the prerequisites notebooks being mirrored (and, for MLX, the PyTorch notebook), plus a sibling-repository notebook only where one adds something.
-  - In `gpt/`: the prerequisites notebooks it relies on and the earlier gpt notebooks. From 02 on, the Introduction opens with a **Where we left off** paragraph naming the problem the previous notebook left, and the Conclusion ends with the problem this one leaves before **Next**.
-  - In `dynamics/`: the prerequisites notebooks it builds on and the specific notebooks of `../../LearningDifferentialEquations/notebooks/` it applies.
+  - In `00_prerequisites/`: the earlier notebooks of the series, and the specific notebooks in the sibling repositories the topic relies on, as relative links (`../../LearningCalculus/coursera/03_gradient_descent/`). Link a specific folder or notebook, never a whole course.
+  - In `02_pytorch/` and `03_mlx/`: the prerequisites notebooks being mirrored (and, for MLX, the PyTorch notebook), plus a sibling-repository notebook only where one adds something.
+  - In `01_gpt/`: the prerequisites notebooks it relies on and the earlier gpt notebooks. From 02 on, the Introduction opens with a **Where we left off** paragraph naming the problem the previous notebook left, and the Conclusion ends with the problem this one leaves before **Next**.
+  - In `04_dynamics/`: the prerequisites notebooks it builds on and the specific notebooks of `../../LearningDifferentialEquations/notebooks/` it applies.
 
 ### 2. Theory
 
-Markdown with LaTeX, in numbered subsections (2.1, 2.2, …). In `mlx/` the theory is a translation guide: it refers to the PyTorch notebook for the mathematics and covers what MLX does differently, ending with a translation table.
+Markdown with LaTeX, in numbered subsections (2.1, 2.2, …). In `03_mlx/` the theory is a translation guide: it refers to the PyTorch notebook for the mathematics and covers what MLX does differently, ending with a translation table.
 
 ### 3. Worked Examples
 
@@ -126,11 +126,11 @@ import matplotlib.pyplot as plt
 import sympy as sp             # symbolic derivations, when useful
 ```
 
-- `prerequisites/`: numpy and matplotlib, with pandas and sympy when useful. **No deep-learning frameworks** — the point is to build everything so nothing is hidden.
-- `pytorch/`: torch, mapping every framework call to the prerequisites notebook that built it by hand.
-- `gpt/`: numpy and matplotlib, like `prerequisites/`: every forward and backward pass, up to a full GPT, is written by hand and checked against finite differences.
-- `dynamics/`: numpy and matplotlib, like `prerequisites/`: every solver and every gradient (including the adjoint method) is written by hand.
-- `mlx/`: MLX, likewise. Remember that MLX parameters are values in a tree: assigning one array to two attributes does not tie them.
+- `00_prerequisites/`: numpy and matplotlib, with pandas and sympy when useful. **No deep-learning frameworks** — the point is to build everything so nothing is hidden.
+- `02_pytorch/`: torch, mapping every framework call to the prerequisites notebook that built it by hand.
+- `01_gpt/`: numpy and matplotlib, like `00_prerequisites/`: every forward and backward pass, up to a full GPT, is written by hand and checked against finite differences.
+- `04_dynamics/`: numpy and matplotlib, like `00_prerequisites/`: every solver and every gradient (including the adjoint method) is written by hand.
+- `03_mlx/`: MLX, likewise. Remember that MLX parameters are values in a tree: assigning one array to two attributes does not tie them.
 
 Datasets are downloaded on first use into `data/` inside the notebook's folder and are never committed. A loader downloads into a temporary file, checks it against a fixed SHA-256, and only then moves it into place, so an interrupted download is never reused. (The MNIST loader also accepts an existing Keras cache, `~/.keras/datasets/mnist.npz`.)
 
@@ -141,7 +141,7 @@ Datasets are downloaded on first use into `data/` inside the notebook's folder a
 A notebook does not only state a result; it checks it.
 
 - **Gradients**: every hand-derived gradient is compared against finite differences (central differences, relative error) or against a second implementation.
-- **Frameworks**: in `pytorch/` every layer, loss and gradient is checked against numpy at least once (an `nn.Conv2d` against notebook 09's cross-correlation, autograd against notebook 08's `backward`). In `mlx/` likewise, and the results are compared with the PyTorch notebook's.
+- **Frameworks**: in `02_pytorch/` every layer, loss and gradient is checked against numpy at least once (an `nn.Conv2d` against notebook 09's cross-correlation, autograd against notebook 08's `backward`). In `03_mlx/` likewise, and the results are compared with the PyTorch notebook's.
 - **Worked examples**: the numbers in section 3 are reproduced by code in section 4 where possible.
 - **Bounds and identities**: when the theory promises an inequality or an identity, check it numerically (at every position, if it is a per-position statement).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for mlx/04_ensembling_language_models.ipynb.
+"""Concept sheet for 03_mlx/04_ensembling_language_models.ipynb.
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters (three
 small GPTs trained in MLX for 1,500 steps each, scored on the validation stream with sliding
@@ -8,7 +8,7 @@ values the notebook prints within a tolerance (Metal training is not bit-for-bit
 Those values are the NOTEBOOK constants below, copied into this script because committed
 notebooks carry no outputs: update them when the notebook's printed numbers change.
 
-Writes mlx/img/04_ensembling.png. Needs mlx (Apple silicon). Training takes under a minute. Set
+Writes 03_mlx/img/04_ensembling.png. Needs mlx (Apple silicon). Training takes under a minute. Set
 CONCEPT_CACHE=<dir> to cache the computed results between runs while iterating on the layout.
 
 Run from anywhere:  python scripts/make_mlx_04_concept_images.py
@@ -24,7 +24,7 @@ import numpy as np
 from viz_style import (REPO, INK, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, dataset_path, new_figure, grid, panel)
 from viz_style import save as _save
 
-MLX = REPO / "mlx"
+MLX = REPO / "03_mlx"
 
 # Test losses printed by PyTorch notebook 04 (shown next to the MLX numbers).
 PYTORCH_04 = {"A": 1.7971, "B": 1.7805, "C": 1.9141, "mix": 1.7245, "poe": 1.7226}

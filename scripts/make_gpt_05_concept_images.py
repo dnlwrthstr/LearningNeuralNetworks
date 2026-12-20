@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for gpt/05_words_look_at_each_other.ipynb.
+"""Concept sheet for 01_gpt/05_words_look_at_each_other.ipynb.
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters: the bigram
 baseline, the one-layer attention models with one and four heads, the raw two- and four-layer stacks
@@ -11,7 +11,7 @@ NOTEBOOK constants below (copied from the executed notebook, since committed not
 outputs) within a tolerance, because BLAS differences between numpy builds change late digits;
 Example 1 is checked exactly. Update the constants when the notebook's printed numbers change.
 
-Writes gpt/img/05_words_look_at_each_other.png. Training takes a few minutes on a laptop CPU. Set
+Writes 01_gpt/img/05_words_look_at_each_other.png. Training takes a few minutes on a laptop CPU. Set
 CONCEPT_CACHE=<dir> to cache the computed results between runs while iterating on the layout (the
 cache never goes into the repo).
 
@@ -27,7 +27,7 @@ from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, d
                        panel, heat)
 from viz_style import save as _save
 
-GPT = REPO / "gpt"
+GPT = REPO / "01_gpt"
 
 # Values printed by the executed notebook (CPU, numpy 1.26); trained quantities are compared with a tolerance.
 NOTEBOOK = {

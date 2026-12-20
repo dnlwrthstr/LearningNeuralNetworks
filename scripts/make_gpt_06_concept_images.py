@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for gpt/06_the_whole_machine.ipynb.
+"""Concept sheet for 01_gpt/06_the_whole_machine.ipynb.
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters: the
 shared evaluation protocol (20 batches of 64 validation windows, seed 1234), the uniform and bigram
@@ -12,7 +12,7 @@ below within a tolerance; closed-form values are checked exactly. The constants 
 the notebook's printed output because committed notebooks carry no outputs: update them when the
 notebook's printed numbers change.
 
-Writes gpt/img/06_the_whole_machine.png. Numpy only; training takes a few minutes on a laptop CPU.
+Writes 01_gpt/img/06_the_whole_machine.png. Numpy only; training takes a few minutes on a laptop CPU.
 Set CONCEPT_CACHE=<dir> to cache the computed results between runs while iterating on the layout
 (the cache never goes into the repo).
 
@@ -28,7 +28,7 @@ import numpy as np
 from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, dataset_path, new_figure, grid, panel)
 from viz_style import save as _save
 
-GPT_FOLDER = REPO / "gpt"
+GPT_FOLDER = REPO / "01_gpt"
 
 # Values printed by the notebook (CPU run, numpy 1.26); trained quantities are compared with a tolerance.
 NOTEBOOK = {

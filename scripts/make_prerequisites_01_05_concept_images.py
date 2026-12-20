@@ -6,7 +6,7 @@ the same vectors, matrices, functions, learning rates and random seeds the noteb
 is checked with asserts against the values the notebook prints. Those values are written into
 the asserts, because committed notebooks carry no outputs: update them when a notebook's
 printed numbers change.
-Images are written to prerequisites/img/ (01_... to 05_...; notebooks 06-10 have their own script).
+Images are written to 00_prerequisites/img/ (01_... to 05_...; notebooks 06-10 have their own script).
 
 Run from anywhere:  python scripts/make_prerequisites_01_05_concept_images.py
 """
@@ -20,7 +20,7 @@ from viz_style import (REPO, SURFACE, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE
                        new_figure, grid, panel)
 from viz_style import save as _save
 
-LESSON = REPO / "prerequisites"
+LESSON = REPO / "00_prerequisites"
 save = partial(_save, folder=LESSON / "img")
 
 ORANGE_LIGHT = "#f8c9b3"

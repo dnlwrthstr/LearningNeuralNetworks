@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for gpt/01_one_neuron.ipynb.
+"""Concept sheet for 01_gpt/01_one_neuron.ipynb.
 
 Recomputes every number on the sheet from the notebook's weights, data and seeds (Example 2, the
 logic gates, the fruit data of section 4.4, the grid search of 4.5, the random-guess experiment of
@@ -9,7 +9,7 @@ printed rounding (the guess experiment gets a small tolerance, in case a BLAS ch
 The values are the NOTEBOOK constants below, copied into this script because committed notebooks
 carry no outputs: update them when the notebook's printed numbers change.
 
-Writes gpt/img/01_one_neuron.png. Runs in a few seconds.
+Writes 01_gpt/img/01_one_neuron.png. Runs in a few seconds.
 
 Run from anywhere:  python scripts/make_gpt_01_concept_images.py
 """
@@ -21,7 +21,7 @@ from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, C
                        new_figure, grid, panel)
 from viz_style import save as _save
 
-GPT = REPO / "gpt"
+GPT = REPO / "01_gpt"
 
 # Values printed by the notebook (CPU, fixed seeds).
 NOTEBOOK = {

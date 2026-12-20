@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for gpt/04_words_into_numbers.ipynb.
+"""Concept sheet for 01_gpt/04_words_into_numbers.ipynb.
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters
 (character vocabulary of Tiny Shakespeare, word and byte-pair tokenizers, the count bigram,
@@ -11,7 +11,7 @@ tolerance, since BLAS differences between numpy versions can change late digits.
 are the NOTEBOOK constants below, copied into this script because committed notebooks carry
 no outputs: update them when the notebook's printed numbers change.
 
-Writes gpt/img/04_words_into_numbers.png. numpy and matplotlib only; training takes about a
+Writes 01_gpt/img/04_words_into_numbers.png. numpy and matplotlib only; training takes about a
 minute on a laptop CPU. Set CONCEPT_CACHE=<dir> to cache the computed results between runs
 while iterating on the layout (the cache never goes into the repo).
 
@@ -29,7 +29,7 @@ from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, d
                        new_figure, grid, panel)
 from viz_style import save as _save
 
-GPT = REPO / "gpt"
+GPT = REPO / "01_gpt"
 
 # Values printed by the executed notebook (CPU, numpy 1.26).
 NOTEBOOK = {

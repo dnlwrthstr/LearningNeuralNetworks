@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for gpt/03_make_it_deep.ipynb.
+"""Concept sheet for 01_gpt/03_make_it_deep.ipynb.
 
 Recomputes every number on the sheet from the notebook's data, seeds and hyperparameters (XOR from
 hand-picked gates and from 20 random starts, notebook 02's spiral with one neuron and a 2-32-1 ReLU
@@ -10,7 +10,7 @@ still compared with a tolerance, since BLAS differences between numpy versions c
 The values are the NOTEBOOK constants below, copied into this script because committed notebooks
 carry no outputs: update them when the notebook's printed numbers change.
 
-Writes gpt/img/03_make_it_deep.png. Takes well under a minute.
+Writes 01_gpt/img/03_make_it_deep.png. Takes well under a minute.
 
 Run from anywhere:  python scripts/make_gpt_03_concept_images.py
 """
@@ -19,7 +19,7 @@ import numpy as np
 from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, new_figure, grid, panel)
 from viz_style import save as _save
 
-GPT = REPO / "gpt"
+GPT = REPO / "01_gpt"
 
 # Values printed by the notebook (Anaconda, numpy 1.26, CPU).
 NOTEBOOK = {

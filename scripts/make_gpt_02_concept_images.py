@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concept sheet for gpt/02_teach_it_to_learn.ipynb.
+"""Concept sheet for 01_gpt/02_teach_it_to_learn.ipynb.
 
 Recomputes every number on the sheet from the notebook's datasets, seeds and hyperparameters (the
 two Gaussian clouds, XOR, prerequisites notebook 08's spiral with two arms; full-batch gradient
@@ -9,7 +9,7 @@ tolerance, since BLAS differences between numpy versions can move the last digit
 the NOTEBOOK constants below, copied into this script because committed notebooks carry no
 outputs: update them when the notebook's printed numbers change.
 
-Writes gpt/img/02_teach_it_to_learn.png. numpy and matplotlib only; runs in a few seconds.
+Writes 01_gpt/img/02_teach_it_to_learn.png. numpy and matplotlib only; runs in a few seconds.
 
 Run from anywhere:  python scripts/make_gpt_02_concept_images.py
 """
@@ -20,7 +20,7 @@ import numpy as np
 from viz_style import (REPO, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE, AQUA, GRID, new_figure, grid, panel)
 from viz_style import save as _save
 
-GPT = REPO / "gpt"
+GPT = REPO / "01_gpt"
 
 # Values printed by the notebook (Anaconda, numpy 1.26, CPU).
 NOTEBOOK = {

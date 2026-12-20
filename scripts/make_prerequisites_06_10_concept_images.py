@@ -7,7 +7,7 @@ notebooks share one rng = np.random.default_rng(42) per notebook, so its draws a
 in the notebook's order), and is checked with asserts against the values the notebook prints
 or its worked examples. Those values are written into the asserts, because committed notebooks
 carry no outputs: update them when a notebook's printed numbers change.
-Images are written to prerequisites/img/ (files 06_... to 10_...).
+Images are written to 00_prerequisites/img/ (files 06_... to 10_...).
 
 Run from anywhere:  python scripts/make_prerequisites_06_10_concept_images.py
 """
@@ -22,7 +22,7 @@ from viz_style import (REPO, SURFACE, INK, INK2, MUTED, BLUE, BLUE_LIGHT, ORANGE
                        new_figure, grid, heat, panel)
 from viz_style import save as _save
 
-LESSON = REPO / "prerequisites"
+LESSON = REPO / "00_prerequisites"
 save = partial(_save, folder=LESSON / "img")
 
 ORANGE_LIGHT = "#f8c9b3"
