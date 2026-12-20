@@ -2,11 +2,12 @@
 
 The specification every notebook in this repository follows. Read it before creating or editing a notebook.
 
-The repository teaches the mathematics of neural networks in three folders:
+The repository teaches the mathematics of neural networks in these folders:
 
 - `prerequisites/` — ten notebooks, from dot products to attention, built entirely in numpy.
 - `pytorch/` — four projects (a dense network, a CNN on digits, a small GPT, an ensemble of GPTs) rebuilt in PyTorch.
 - `mlx/` — the same four projects in Apple's MLX, mirroring the PyTorch notebooks section by section.
+- `gpt/` — six notebooks from one neuron to a GPT, each step fixing the one before, in numpy.
 - `dynamics/` — training and generation as differential equations (gradient flow, momentum, neural ODEs, diffusion), in numpy.
 
 It is the fourth repository of a series and builds on the other three: `../LearningLinearAlgebra`, `../LearningCalculus` and `../LearningProbability`; `dynamics/` also builds on `../LearningDifferentialEquations`.
@@ -56,6 +57,7 @@ Every notebook has these sections, in this order, with these numbered headings.
 - `prerequisites/`: "This is notebook N of 10 in the **Deep Learning Prerequisites** series."
 - `pytorch/`: "It is the PyTorch companion of prerequisites notebook NN and the Mth notebook of the **pytorch** series."
 - `mlx/`: "It is the MLX companion of prerequisites notebook NN (and of PyTorch notebook NN) and the Mth notebook of the **mlx** series."
+- `gpt/`: "It is notebook N of 6 in the **gpt** series, which builds a GPT from a single neuron in six steps, each fixing the one before."
 - `dynamics/`: "It applies differential equations notebook NN to prerequisites notebook NN and is the Mth notebook of the **dynamics** series."
 
 ### 1. Introduction
@@ -65,6 +67,7 @@ Every notebook has these sections, in this order, with these numbered headings.
 - **Prerequisites** — a list of links:
   - In `prerequisites/`: the earlier notebooks of the series, and the specific notebooks in the sibling repositories the topic relies on, as relative links (`../../LearningCalculus/coursera/03_gradient_descent/`). Link a specific folder or notebook, never a whole course.
   - In `pytorch/` and `mlx/`: the prerequisites notebooks being mirrored (and, for MLX, the PyTorch notebook), plus a sibling-repository notebook only where one adds something.
+  - In `gpt/`: the prerequisites notebooks it relies on and the earlier gpt notebooks. From 02 on, the Introduction opens with a **Where we left off** paragraph naming the problem the previous notebook left, and the Conclusion ends with the problem this one leaves before **Next**.
   - In `dynamics/`: the prerequisites notebooks it builds on and the specific notebooks of `../../LearningDifferentialEquations/notebooks/` it applies.
 
 ### 2. Theory
@@ -125,6 +128,7 @@ import sympy as sp             # symbolic derivations, when useful
 
 - `prerequisites/`: numpy and matplotlib, with pandas and sympy when useful. **No deep-learning frameworks** — the point is to build everything so nothing is hidden.
 - `pytorch/`: torch, mapping every framework call to the prerequisites notebook that built it by hand.
+- `gpt/`: numpy and matplotlib, like `prerequisites/`: every forward and backward pass, up to a full GPT, is written by hand and checked against finite differences.
 - `dynamics/`: numpy and matplotlib, like `prerequisites/`: every solver and every gradient (including the adjoint method) is written by hand.
 - `mlx/`: MLX, likewise. Remember that MLX parameters are values in a tree: assigning one array to two attributes does not tie them.
 

@@ -1,6 +1,6 @@
 # Learning Neural Networks
 
-A collection of Jupyter notebooks dedicated to understanding the mathematics behind neural networks — from the dot product inside a single neuron up to convolution and attention, built first in numpy and then rebuilt as small projects in PyTorch and MLX. Each notebook follows the same layered style as the sibling repositories: intuition, formal theory, worked examples, Python code, visualizations, exercises.
+A collection of Jupyter notebooks dedicated to understanding the mathematics behind neural networks — from the dot product inside a single neuron up to convolution and attention, built first in numpy and then rebuilt as small projects in PyTorch and MLX, and retold as one six-step path from a single neuron to a GPT. Each notebook follows the same layered style as the sibling repositories: intuition, formal theory, worked examples, Python code, visualizations, exercises.
 
 This is the fourth repository of a series. The other three supply the foundations it builds on:
 
@@ -62,6 +62,23 @@ The same projects in [MLX](https://github.com/ml-explore/mlx), Apple's array fra
 These notebooks need MLX: `pip install mlx` (Apple silicon only, listed as optional in `requirements.txt`). If `import mlx.core` fails with "No module named 'mlx.core'", the package is not installed in the active interpreter — the error names the submodule rather than `mlx` because the notebook folder is itself called `mlx`.
 
 **Status:** complete. All four notebooks execute end to end.
+
+### [GPT](./gpt/)
+
+One path from a single neuron to a GPT in six steps, **each fixing the one before**, in numpy: every forward and backward pass is written by hand and checked against finite differences. The six steps follow the outline of the video [The Entire Architecture Behind AI, Explained From Zero to GPT](https://www.youtube.com/watch?v=VeDkXDlAnjM) (Latent Theory). The prerequisites hold the full mathematics; these notebooks tell the story at a quicker pace, refer back to the prerequisites for the derivations, and spend their space on what each step adds.
+
+| # | Notebook | What it covers | Fixes | Leaves |
+|---|---|---|---|---|
+| 01 | [One Neuron](./gpt/01_one_neuron.ipynb) | a weighted vote and a threshold; weights as a direction, bias as an offset; logic gates by hand; the sigmoid as a soft decision | — | the weights come from our heads |
+| 02 | [Teach It to Learn](./gpt/02_teach_it_to_learn.ipynb) | a loss to follow downhill, the gradient $(p - y)x$, gradient descent, the perceptron rule; the neuron trained, then stuck on XOR and the spiral | hand-set weights | one neuron draws only a straight line |
+| 03 | [Make It Deep](./gpt/03_make_it_deep.ipynb) | hidden layers as a change of coordinates, XOR and the spiral solved, depth as folding; vanishing gradients and the residual connections and normalization that fix them | the straight line | inputs are coordinates, not words |
+| 04 | [Words Into Numbers](./gpt/04_words_into_numbers.ipynb) | one-hot vectors, characters, words and byte-pair encoding, learned embeddings, a neural n-gram language model on Shakespeare | text as numbers | a fixed window with a weight per position |
+| 05 | [Words Look at Each Other](./gpt/05_words_look_at_each_other.ipynb) | causal self-attention and position embeddings in a language model, trained with a hand-written backward pass | the fixed window | attention only mixes; one layer, no depth |
+| 06 | [The Whole Machine](./gpt/06_the_whole_machine.ipynb) | the transformer block (layer norm, attention, MLP, residuals), a small GPT trained in numpy, sampling, a KV cache, and the scale of GPT-2 and GPT-3 | depth and computation per token | — |
+
+Notebooks 04–06 use the Tiny Shakespeare corpus of `pytorch/03`, downloaded into `gpt/data/` on first use. Notebooks 05 and 06 score their models on identical validation windows; 04 uses the same seed with shorter windows. At this size, the numpy GPT of notebook 06 is far ahead of notebook 05's models but only about level with notebook 04's well-tuned n-gram model at the same context. Its advantage shows with scale, as `pytorch/03` demonstrates. The whole series runs in about ten minutes on a laptop CPU.
+
+**Status:** complete. All six notebooks execute end to end.
 
 ### [Dynamics](./dynamics/)
 
