@@ -86,12 +86,12 @@ Training and generation seen as differential equations: each notebook takes a re
 
 | # | Notebook | What it covers | Builds on |
 |---|---|---|---|
-| 01 | Gradient Flow | gradient descent as Euler's method on dθ/dt = −∇L, the stability limit on the learning rate (h < 2/λ_max of the Hessian), edge of stability | prerequisites 05; DE 03, 05, 06 |
+| 01 | [Gradient Flow](./04_dynamics/01_gradient_flow.ipynb) | gradient descent as Euler's method on dθ/dt = −∇L, the stability limit η < 2/λ_max and the cost of conditioning, sharpness, large learning rates selecting flat minima, the modified loss L + η/4 ‖∇L‖², progressive sharpening and the edge of stability on a 37-parameter network | prerequisites 05, 06, 08; DE 03, 05, 06 |
 | 02 | Momentum as a Heavy Ball | momentum as a damped second-order ODE, under- and overdamping, the best momentum on a quadratic, Nesterov | prerequisites 05; DE 04, 05 |
 | 03 | Residual Networks and Neural ODEs | a residual block as one Euler step, depth as time, neural ODEs trained with the adjoint method (checked against finite differences) | prerequisites 06, 08, 10; DE 03 |
 | 04 | Diffusion Models | a forward noising SDE, the score, the reverse SDE, a small score network trained on 2-D toy data and sampled with Euler–Maruyama | prerequisites 08; DE 07, 08; LearningProbability |
 
-**Status:** planned. The notebooks will be written after the corresponding LearningDifferentialEquations notebooks.
+**Status:** in progress. Notebook 01 is complete and executes end to end; 02–04 are planned (all LearningDifferentialEquations notebooks they build on are complete).
 
 ### [Scripts](./scripts/)
 
